@@ -26,7 +26,7 @@ function execute(url) {
     var authorList = [];
     var suggests = [];
     var seenAuthor = {};
-    var authorEls = doc.select(".page-info a[href^='/tac-gia/']");
+    var authorEls = doc.select(".page-info a[href*=/tac-gia/]");
     for (var i = 0; i < authorEls.size(); i++) {
         var aEl = authorEls.get(i);
         var aName = aEl.text().trim();
@@ -42,8 +42,20 @@ function execute(url) {
         }
     }
 
+    if (authorList.length === 0 && infoBox) {
+        var pAuths = infoBox.select("p");
+        for (var pa = 0; pa < pAuths.size(); pa++) {
+            var paTxt = pAuths.get(pa).text().trim();
+            if (paTxt.indexOf("Tác giả:") === 0) {
+                var rawAuthor = paTxt.replace(/^Tác giả:\s*/, "").trim();
+                if (rawAuthor) authorList.push(rawAuthor);
+                break;
+            }
+        }
+    }
+
     var seenGroup = {};
-    var groupEls = doc.select(".page-info a[href^='/nhom-dich/']");
+    var groupEls = doc.select(".page-info a[href*=/nhom-dich/]");
     for (var m = 0; m < groupEls.size(); m++) {
         var nEl = groupEls.get(m);
         var nName = nEl.text().trim();
@@ -58,7 +70,7 @@ function execute(url) {
         }
     }
 
-    var description = doc.select(".page-info p[style*='pre-wrap']").text().trim();
+    var description = doc.select(".page-info p[style*=pre-wrap]").text().trim();
     if (!description && infoBox) {
         var ps = infoBox.select("p");
         for (var j = 0; j < ps.size(); j++) {
@@ -95,7 +107,7 @@ function execute(url) {
     }
 
     var genres = [];
-    var genreEls = doc.select(".page-info a.tag[href^='/the-loai/']");
+    var genreEls = doc.select(".page-info a.tag[href*=/the-loai/]");
     var seenGenre = {};
     for (var g = 0; g < genreEls.size(); g++) {
         var gEl = genreEls.get(g);
@@ -122,7 +134,7 @@ function execute(url) {
     return Response.success({
         name: name,
         cover: normalizeCover(cover),
-        author: authorList.join(", "),
+        author: authorList.length > 0 ? authorList.join(", ") : "Đang cập nhật",
         description: description,
         detail: detailLines.join("<br>"),
         ongoing: ongoing,

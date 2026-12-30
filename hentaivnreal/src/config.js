@@ -88,9 +88,23 @@ function parseListItems(doc) {
 
 function findNextPage(doc, currentPage) {
     var nextNum = parseInt(currentPage, 10) + 1;
-    var links = doc.select("a[href*='page=" + nextNum + "']");
+    var links = doc.select("a[href*=page=" + nextNum + "]");
     if (links && links.size() > 0) {
         return String(nextNum);
     }
     return null;
+}
+
+function foldVietnamese(str) {
+    if (!str) return "";
+    var s = String(str).toLowerCase();
+    s = s.replace(/[àáạảãâầấậẩẫăằắặẳẵ]/g, "a");
+    s = s.replace(/[èéẹẻẽêềếệểễ]/g, "e");
+    s = s.replace(/[ìíịỉĩ]/g, "i");
+    s = s.replace(/[òóọỏõôồốộổỗơờớợởỡ]/g, "o");
+    s = s.replace(/[ùúụủũưừứựửữ]/g, "u");
+    s = s.replace(/[ỳýỵỷỹ]/g, "y");
+    s = s.replace(/đ/g, "d");
+    s = s.replace(/\s+/g, " ").trim();
+    return s;
 }

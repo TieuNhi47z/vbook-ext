@@ -5,7 +5,7 @@ function execute() {
     if (!response.ok) return Response.error("Không tải được danh sách thể loại (" + response.status + ")");
 
     var doc = response.html();
-    var links = doc.select("a[href^='/the-loai/']");
+    var links = doc.select("a[href*=/the-loai/]");
     var genres = [];
     var seen = {};
 
