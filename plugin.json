@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "author": "TieuNhi47z",
+    "description": "Custom vBook Extensions"
+  },
+  "data": [
+    {
+      "name": "HentaiVNReal (Fixed)",
+      "author": "Custom",
+      "path": "https://raw.githubusercontent.com/TieuNhi47z/vbook-ext/main/hentaivnreal/hentaivnreal-fixed.zip",
+      "version": 1,
+      "source": "https://hentaivnreal.com",
+      "icon": "https://raw.githubusercontent.com/TieuNhi47z/vbook-ext/main/hentaivnreal/icon.png",
+      "description": "Đọc truyện trên hentaivnreal.com (hỗ trợ URL Unicode/tiếng Nhật)",
+      "type": "comic",
+      "locale": "vi_VN",
+      "tag": "nsfw"
+    }
+  ]
+}

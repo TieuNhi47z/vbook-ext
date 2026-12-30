@@ -1,0 +1,97 @@
+load("config.js");
+
+function execute(url) {
+    var target = normalizeUrl(url);
+    var response = fetch(target);
+    if (!response.ok) return Response.error("Không tải được thông tin truyện (" + response.status + ")");
+
+    var doc = response.html();
+    var infoBox = doc.select(".page-info").first();
+
+    var name = doc.select(".page-info h1").text().trim();
+    if (!name) name = doc.select("h1").text().trim();
+
+    var cover = "";
+    var highImg = doc.select("img[fetchpriority=high], img[fetchPriority=high]").first();
+    if (highImg) cover = highImg.attr("src");
+    if (!cover) {
+        var preload = doc.select("link[rel=preload][as=image]").first();
+        if (preload) cover = preload.attr("href");
+    }
+    if (!cover) {
+        var cdnImgs = doc.select("img[src*='cdn.hentaivnreal.com']");
+        if (cdnImgs.size() > 0) cover = cdnImgs.get(0).attr("src");
+    }
+
+    var authorList = [];
+    var authorEls = doc.select(".page-info a[href^='/tac-gia/']");
+    for (var i = 0; i < authorEls.size(); i++) {
+        var aName = authorEls.get(i).text().trim();
+        if (aName) authorList.push(aName);
+    }
+
+    var description = doc.select(".page-info p[style*='pre-wrap']").text().trim();
+    if (!description && infoBox) {
+        var ps = infoBox.select("p");
+        for (var j = 0; j < ps.size(); j++) {
+            var txt = ps.get(j).text().trim();
+            if (txt.indexOf("Nội dung:") === 0) {
+                description = txt.replace(/^Nội dung:\s*/, "").trim();
+                break;
+            }
+        }
+    }
+
+    var detailLines = [];
+    if (infoBox) {
+        var pList = infoBox.select("p");
+        for (var k = 0; k < pList.size(); k++) {
+            var pTxt = pList.get(k).text().trim();
+            if (!pTxt) continue;
+            if (
+                pTxt.indexOf("Tên Khác:") === 0 ||
+                pTxt.indexOf("Nhóm dịch:") === 0 ||
+                pTxt.indexOf("Tác giả:") === 0 ||
+                pTxt.indexOf("Tình Trạng:") === 0 ||
+                pTxt.indexOf("Lượt xem:") === 0
+            ) {
+                detailLines.push(pTxt.replace("Đăng nhập để theo dõi truyện", "").replace("♡", "").trim());
+            }
+        }
+    }
+
+    var ongoing = true;
+    var infoText = infoBox ? infoBox.text() : "";
+    if (infoText.indexOf("Đã hoàn thành") !== -1) {
+        ongoing = false;
+    }
+
+    var genres = [];
+    var genreEls = doc.select(".page-info a.tag[href^='/the-loai/']");
+    var seenGenre = {};
+    for (var g = 0; g < genreEls.size(); g++) {
+        var gEl = genreEls.get(g);
+        var gHref = gEl.attr("href");
+        var gTitle = gEl.text().trim();
+        if (!gHref || !gTitle || seenGenre[gHref]) continue;
+        seenGenre[gHref] = true;
+        genres.push({
+            title: gTitle,
+            input: normalizeUrl(gHref),
+            script: "gen.js"
+        });
+    }
+
+    return Response.success({
+        name: name,
+        cover: normalizeCover(cover),
+        author: authorList.join(", "),
+        description: description,
+        detail: detailLines.join("<br>"),
+        ongoing: ongoing,
+        genres: genres,
+        host: BASE_URL,
+        type: "comic",
+        format: "comic"
+    });
+}

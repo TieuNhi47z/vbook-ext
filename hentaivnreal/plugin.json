@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "name": "HentaiVNReal (Fixed)",
+    "author": "Custom",
+    "version": 1,
+    "source": "https://hentaivnreal.com",
+    "regexp": "(https?://)?(www\\.)?hentaivnreal\\.com/truyen/.+",
+    "description": "Đọc truyện trên hentaivnreal.com (hỗ trợ URL Unicode/tiếng Nhật)",
+    "locale": "vi_VN",
+    "language": "javascript",
+    "type": "comic",
+    "nsfw": true,
+    "tag": "nsfw"
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "detail": "detail.js",
+    "search": "search.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "config_url": {
+      "title": "Tên miền",
+      "mode": "input",
+      "format": "text",
+      "default": "https://hentaivnreal.com"
+    }
+  }
+}
