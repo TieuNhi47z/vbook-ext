@@ -24,10 +24,38 @@ function execute(url) {
     }
 
     var authorList = [];
+    var suggests = [];
+    var seenAuthor = {};
     var authorEls = doc.select(".page-info a[href^='/tac-gia/']");
     for (var i = 0; i < authorEls.size(); i++) {
-        var aName = authorEls.get(i).text().trim();
+        var aEl = authorEls.get(i);
+        var aName = aEl.text().trim();
+        var aHref = aEl.attr("href");
         if (aName) authorList.push(aName);
+        if (aHref && aName && !seenAuthor[aHref]) {
+            seenAuthor[aHref] = true;
+            suggests.push({
+                title: "Cùng tác giả: " + aName,
+                input: normalizeUrl(aHref),
+                script: "gen.js"
+            });
+        }
+    }
+
+    var seenGroup = {};
+    var groupEls = doc.select(".page-info a[href^='/nhom-dich/']");
+    for (var m = 0; m < groupEls.size(); m++) {
+        var nEl = groupEls.get(m);
+        var nName = nEl.text().trim();
+        var nHref = nEl.attr("href");
+        if (nHref && nName && !seenGroup[nHref]) {
+            seenGroup[nHref] = true;
+            suggests.push({
+                title: "Cùng nhóm dịch: " + nName,
+                input: normalizeUrl(nHref),
+                script: "gen.js"
+            });
+        }
     }
 
     var description = doc.select(".page-info p[style*='pre-wrap']").text().trim();
@@ -82,6 +110,15 @@ function execute(url) {
         });
     }
 
+    var maxGenreSuggest = genres.length < 3 ? genres.length : 3;
+    for (var s = 0; s < maxGenreSuggest; s++) {
+        suggests.push({
+            title: "Cùng thể loại: " + genres[s].title,
+            input: genres[s].input,
+            script: "gen.js"
+        });
+    }
+
     return Response.success({
         name: name,
         cover: normalizeCover(cover),
@@ -90,6 +127,7 @@ function execute(url) {
         detail: detailLines.join("<br>"),
         ongoing: ongoing,
         genres: genres,
+        suggests: suggests,
         host: BASE_URL,
         type: "comic",
         format: "comic"
