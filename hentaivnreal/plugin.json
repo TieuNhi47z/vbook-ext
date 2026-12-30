@@ -1,8 +1,8 @@
 {
   "metadata": {
     "name": "HentaiVNReal (Fixed)",
-    "author": "Custom",
-    "version": 1,
+    "author": "TieuNhi47z Custom",
+    "version": 10,
     "source": "https://hentaivnreal.com",
     "regexp": "(https?://)?(www\\.)?hentaivnreal\\.com/truyen/.+",
     "description": "Đọc truyện trên hentaivnreal.com (hỗ trợ URL Unicode/tiếng Nhật)",
