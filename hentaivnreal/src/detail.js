@@ -25,6 +25,7 @@ function execute(url) {
 
     var authorList = [];
     var suggests = [];
+    var genres = [];
     var seenAuthor = {};
     var authorEls = doc.select(".page-info a[href*=/tac-gia/]");
     for (var i = 0; i < authorEls.size(); i++) {
@@ -34,9 +35,15 @@ function execute(url) {
         if (aName) authorList.push(aName);
         if (aHref && aName && !seenAuthor[aHref]) {
             seenAuthor[aHref] = true;
+            var aUrl = normalizeUrl(aHref);
+            genres.push({
+                title: "Tác giả: " + aName,
+                input: aUrl,
+                script: "gen.js"
+            });
             suggests.push({
                 title: "Cùng tác giả: " + aName,
-                input: normalizeUrl(aHref),
+                input: aUrl,
                 script: "gen.js"
             });
         }
@@ -62,9 +69,15 @@ function execute(url) {
         var nHref = nEl.attr("href");
         if (nHref && nName && !seenGroup[nHref]) {
             seenGroup[nHref] = true;
+            var nUrl = normalizeUrl(nHref);
+            genres.push({
+                title: "Nhóm dịch: " + nName,
+                input: nUrl,
+                script: "gen.js"
+            });
             suggests.push({
                 title: "Cùng nhóm dịch: " + nName,
-                input: normalizeUrl(nHref),
+                input: nUrl,
                 script: "gen.js"
             });
         }
@@ -106,7 +119,7 @@ function execute(url) {
         ongoing = false;
     }
 
-    var genres = [];
+    var pureGenres = [];
     var genreEls = doc.select(".page-info a.tag[href*=/the-loai/]");
     var seenGenre = {};
     for (var g = 0; g < genreEls.size(); g++) {
@@ -115,18 +128,20 @@ function execute(url) {
         var gTitle = gEl.text().trim();
         if (!gHref || !gTitle || seenGenre[gHref]) continue;
         seenGenre[gHref] = true;
-        genres.push({
+        var gItem = {
             title: gTitle,
             input: normalizeUrl(gHref),
             script: "gen.js"
-        });
+        };
+        genres.push(gItem);
+        pureGenres.push(gItem);
     }
 
-    var maxGenreSuggest = genres.length < 3 ? genres.length : 3;
+    var maxGenreSuggest = pureGenres.length < 3 ? pureGenres.length : 3;
     for (var s = 0; s < maxGenreSuggest; s++) {
         suggests.push({
-            title: "Cùng thể loại: " + genres[s].title,
-            input: genres[s].input,
+            title: "Cùng thể loại: " + pureGenres[s].title,
+            input: pureGenres[s].input,
             script: "gen.js"
         });
     }
