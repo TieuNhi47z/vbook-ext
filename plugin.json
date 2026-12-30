@@ -15,6 +15,18 @@
       "type": "comic",
       "locale": "vi_VN",
       "tag": "nsfw"
+    },
+    {
+      "name": "LxManga (Fixed)",
+      "author": "TieuNhi47z Custom",
+      "path": "https://raw.githubusercontent.com/TieuNhi47z/vbook-ext/main/lxmanga/lxmanga-fixed.zip",
+      "version": 2,
+      "source": "https://lxmanga.top",
+      "icon": "https://raw.githubusercontent.com/TieuNhi47z/vbook-ext/main/lxmanga/icon.png",
+      "description": "Đọc truyện trên lxmanga.top (đã sửa ảnh bìa & nạp ảnh Livewire)",
+      "type": "comic",
+      "locale": "vi_VN",
+      "tag": "nsfw"
     }
   ]
 }

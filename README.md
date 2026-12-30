@@ -15,4 +15,5 @@ https://raw.githubusercontent.com/TieuNhi47z/vbook-ext/main/plugin.json
 ## Danh sách Extension
 | Tên | Loại | Nguồn | Version |
 | :--- | :---: | :--- | :---: |
-| HentaiVNReal (Fixed) | Comic (NSFW) | https://hentaivnreal.com | v1 |
+| HentaiVNReal (Fixed) | Comic (NSFW) | https://hentaivnreal.com | v10 |
+| LxManga (Fixed) | Comic (NSFW) | https://lxmanga.top | v2 |
